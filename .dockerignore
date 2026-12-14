@@ -1,2 +1,8 @@
-.env
-.env.*
+*
+!app/
+!config/
+!public/
+**/.env
+**/.env.*
+**/*.log
+**/.DS_Store

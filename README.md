@@ -1,6 +1,6 @@
 # OpenRoad SA
 
-OpenRoad SA is a car booking app built with PHP and MySQL. Customers can browse and filter the fleet, create an account, request a booking, and check its status. Administrators can approve or decline requests and view a fleet summary.
+A fictional car rental demo built with PHP and MySQL. Use sample details when signing up. Bookings stay in the demo database.
 
 ## Run locally
 
@@ -13,13 +13,13 @@ openssl rand -hex 24
 openssl rand -hex 24
 ```
 
-Set `DB_PASSWORD` and `MYSQL_ROOT_PASSWORD` to the two independently generated values. Use letters, digits, and underscores for `DB_NAME` and `DB_USER`. Keep `.env` local. If you already have a MySQL volume from an earlier version, follow the upgrade steps below before starting PHP.
+Set `DB_PASSWORD` and `MYSQL_ROOT_PASSWORD` to the two independently generated values. Use letters, digits, and underscores for `DB_NAME` and `DB_USER`. Keep `.env` local. Keep the current credentials if you already have a MySQL volume.
 
 ```sh
 docker compose up --build -d
 ```
 
-Open [OpenRoad SA](http://localhost:8080). MySQL creates the database, seeds the fleet, and grants the app account access to the tables it uses when it initializes a fresh volume.
+Open [OpenRoad SA](http://localhost:8080). The demo listens on this computer only. If port 8080 is busy, set `APP_PORT` in `.env`, rerun Compose and use that port in the links below. MySQL creates the database, seeds the fleet, and grants the app account access to the tables it uses when it initializes a fresh volume.
 
 To stop the services, run:
 
@@ -27,59 +27,33 @@ To stop the services, run:
 docker compose down
 ```
 
-The MySQL named volume preserves data between runs.
+The `mysql_data` volume preserves data between runs. MySQL runs `database/setup.sql` and `database/app-permissions.sh` only when initializing an empty volume. Editing the seed file does not update an existing database.
 
 ## Try the booking flow
 
-1. Choose **Create an account** on the [login page](http://localhost:8080/login.php).
-2. Browse the fleet and submit a booking request.
-3. Open the [booking status page](http://localhost:8080/status.php) to see the result.
+The local demo includes two accounts. Remove these accounts before making the site public.
 
-New accounts have the client role. To try the admin flow locally, sign up with a dedicated test account and promote it in MySQL. Replace `admin@example.test` with the address you used.
+| Email | Password | Role |
+| --- | --- | --- |
+| `admin@test.com` | `admin123` | Admin |
+| `demo@test.com` | `demo123` | Client |
 
-```sh
-docker compose exec mysql mysql -u root -p OPENROAD_DB
-```
+1. [Log in](http://localhost:8080/login.php) as the client, choose **View Car**, then **Book Now**.
+2. Sign out and log in as the admin to review the request on the [dashboard](http://localhost:8080/admin/dashboard.php).
+3. Sign back in as the client to check [My bookings](http://localhost:8080/status.php).
 
-Enter the password from `MYSQL_ROOT_PASSWORD`, then run:
+## Where to make changes
 
-```sql
-UPDATE users SET role = 'admin' WHERE email = 'admin@example.test';
-```
+- `public/` contains each page’s PHP logic, styles, images and scripts.
+- `app/views/` contains the matching HTML templates. The customer and admin pages share `bookings.php`. Shared elements live in `partials/`.
+- `app/bootstrap.php` starts sessions and provides the database and admin helpers.
+- `app/booking.php` handles requests submitted from the vehicle page.
+- `database/setup.sql` creates the demo fleet. Connection settings are loaded by `config/database.php`.
 
-Sign out and back in, then open the [admin dashboard](http://localhost:8080/admin/dashboard.php).
+To change the fleet filters, start with [public/index.php](public/index.php) and [its template](app/views/index.php).
 
-## Upgrade an existing MySQL volume
+See the guides for [login](docs/LOGIN_MODE_EXPLANATION.md), [fleet loops](docs/LOOP_GUIDE.md) and [optional shared hosting](docs/SETUP.md).
 
-Keep `DB_NAME` set to the name of your existing database and set `MYSQL_ROOT_PASSWORD` to its current root password. Earlier versions used `OPENROAD_DB` and `root` by default. MySQL applies its initialization variables and scripts only to fresh volumes.
+## Checks
 
-Start MySQL and open a root session. Substitute your database name if it differs.
-
-```sh
-docker compose up -d mysql
-docker compose exec -e MYSQL_HISTFILE=/dev/null mysql mysql -u root -p OPENROAD_DB
-```
-
-Apply the [legacy booking migration](database/migrations/001-booking-columns.sql) and create the app account in that session. Substitute your configured user, password, and database name.
-
-```sql
-SOURCE /migrations/001-booking-columns.sql;
-CREATE USER IF NOT EXISTS 'openroad_app'@'%' IDENTIFIED BY 'REPLACE_WITH_DB_PASSWORD';
-ALTER USER 'openroad_app'@'%' IDENTIFIED BY 'REPLACE_WITH_DB_PASSWORD';
-GRANT SELECT, INSERT ON OPENROAD_DB.users TO 'openroad_app'@'%';
-GRANT SELECT, UPDATE ON OPENROAD_DB.cars TO 'openroad_app'@'%';
-GRANT SELECT, INSERT, UPDATE ON OPENROAD_DB.bookings TO 'openroad_app'@'%';
-```
-
-Exit the MySQL client, then run `docker compose up --build -d`. For production, inject `DB_HOST`, `DB_NAME`, `DB_USER`, and `DB_PASSWORD` into PHP through the hosting platform's secret manager. Set `DB_PORT` if MySQL uses a port other than 3306. Apply migrations with a separate database administrator account.
-
-## Project layout
-
-| Path | Purpose |
-| --- | --- |
-| `index.php`, `booking.php`, `status.php` | Fleet listing, booking requests, and customer booking status |
-| `login.php`, `signout.php` | Account creation, login, and logout |
-| `admin/` | Booking review and fleet summary |
-| `includes/` | Database connection and shared page elements |
-| `database/setup.sql` | Database schema and sample fleet |
-| `css/`, `images/` | Styles and image assets |
+Run `docker compose config -q` with your local environment configured to validate Compose. Use the booking flow above for database integration testing.

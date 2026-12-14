@@ -1,0 +1,315 @@
+:root {
+    --gutter: max(1rem, (100% - 68rem) / 2);
+    --ink: #202a34;
+    --muted: #566673;
+    --accent: #aa431c;
+    --radius: .65rem;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+    background: #f5f7f9;
+    color: var(--ink);
+    font: 400 1rem/1.5 'Manrope', Arial, sans-serif;
+}
+
+main {
+    flex: 1;
+    width: min(68rem, 100% - 2rem);
+    margin: 2rem auto;
+}
+
+a { color: inherit; }
+h1, h2, h3 { line-height: 1.25; letter-spacing: -.025em; }
+h1, .fleet-title { font-size: clamp(1.5rem, 3vw, 2rem); }
+h2 { font-size: 1.25rem; }
+:focus-visible { outline: 3px solid #3572ad; outline-offset: 3px; }
+
+footer {
+    padding: 1.25rem 1rem;
+    color: var(--muted);
+    font-size: .875rem;
+    text-align: center;
+}
+
+.view-car, .booking-form button, .login-submit, #search {
+    display: grid;
+    place-items: center;
+    min-height: 2.75rem;
+    padding: .5rem 1rem;
+    border: none;
+    border-radius: .45rem;
+    background: var(--accent);
+    color: white;
+    font: 700 .9rem/1.3 'Manrope', Arial, sans-serif;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+:is(.view-car, .booking-form button, .login-submit, #search):hover { background: #853314; }
+
+.login-page { display: grid; place-items: center; }
+
+.login-card {
+    width: min(100%, 28rem);
+    padding: clamp(1.25rem, 5vw, 2.5rem);
+    border-radius: var(--radius);
+    background: #fff;
+}
+
+.login-eyebrow {
+    margin-bottom: 0.5rem;
+    color: #687984;
+    font-size: 0.78rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+}
+
+.login-card h1 { font-size: 1.7rem; }
+
+.login-intro {
+    margin: 0.5rem 0 1.5rem;
+    color: #667580;
+}
+
+.login-card form { display: grid; gap: 0.65rem; }
+
+.login-card form label {
+    margin-top: 0.5rem;
+    font-size: 0.9rem;
+    font-weight: 700;
+}
+
+.login-card form input {
+    width: 100%;
+    padding: 0.85rem 1rem;
+    border: 1px solid #cbd4da;
+    border-radius: 0.5rem;
+    background: #fff;
+    color: #202a34;
+    font: inherit;
+}
+
+.login-card form input:focus {
+    outline: 3px solid rgb(61 109 138 / 20%);
+    border-color: #3d6d8a;
+}
+
+.login-submit { margin-top: .75rem; }
+
+.login-error {
+    margin: 0 0 1rem;
+    padding: 0.8rem 1rem;
+    border-radius: 0.5rem;
+    background: #fff0f0;
+    color: #9f2525;
+    font-size: 0.9rem;
+}
+
+.login-home {
+    display: inline-block;
+    margin-top: 1.5rem;
+    color: #465965;
+    font-size: 0.9rem;
+    text-decoration: none;
+}
+
+.login-home:hover { text-decoration: underline; }
+
+.login-switch {
+    margin-top: 1.25rem;
+    color: #667580;
+    font-size: 0.9rem;
+    text-align: center;
+}
+
+.login-switch a {
+    color: #202a34;
+    font-weight: 700;
+    text-decoration: none;
+}
+
+.login-switch a:hover { text-decoration: underline; }
+
+.hero_section {
+    color: white;
+    background: linear-gradient(90deg, #101c29eb, #101c2926), url('/images/hero.jpg') center 55% / cover;
+    padding-block: clamp(2rem, 5vw, 4rem);
+}
+
+.hero_section > :is(p,h1) { margin-inline: var(--gutter); }
+.hero_section > p { max-width: 32rem; }
+.hero_section h1 { margin-block: .6rem; font-size: clamp(2rem, 4vw, 3.5rem); }
+.filter-search-bar {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr)) auto;
+    align-items: end;
+    gap: 1rem;
+    margin: 1rem 0 2rem;
+    background: white;
+    padding: 1rem;
+    border-radius: var(--radius);
+}
+
+.field-container { display: grid; min-width: 0; gap: .35rem; }
+.field-container label { font-size: .85rem; font-weight: 700; }
+.field-container select {
+    width: 100%;
+    height: 2.75rem;
+    padding-inline: .75rem;
+    border: 1px solid #cbd4da;
+    border-radius: .45rem;
+    background: white;
+    color: inherit;
+    font: inherit;
+}
+
+.category { margin-block: 2rem; }
+#car-results { scroll-margin-top: 1rem; }
+.section-heading {
+    display: flex;
+    align-items: baseline;
+    gap: .75rem;
+    margin-bottom: .85rem;
+}
+
+.section-heading p, .details, .price span { font-size: .8125rem; color: var(--muted); }
+
+.cars {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 14rem), 1fr));
+    gap: 1rem;
+}
+
+.car {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    padding: .875rem;
+    background: white;
+    border-radius: var(--radius);
+    overflow: hidden;
+}
+
+.badge {
+    position: absolute;
+    right: .5rem;
+    top: .5rem;
+    padding: .15rem .5rem;
+    border-radius: 1rem;
+    background: white;
+    font-size: .75rem;
+    font-weight: 600;
+}
+
+.photo {
+    height: 8.5rem;
+    margin: -.875rem -.875rem .75rem;
+    padding: 1.75rem .75rem .4rem;
+    background: #ecf0f3;
+}
+
+.photo img { width: 100%; height: 100%; object-fit: contain; }
+.car h3 { font-size: 1rem; margin-bottom: .35rem; overflow-wrap: anywhere; }
+.details {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: .7rem .25rem;
+    align-items: baseline;
+    margin-top: auto;
+}
+
+.price { font-size: .9375rem; color: var(--ink); font-weight: 700; }
+.price span { font-weight: 400; }
+.view-car { grid-column: 1 / -1; }
+.view-car::after { content: ""; position: absolute; inset: 0; }
+
+@media (max-width: 36rem) {
+    .filter-search-bar { grid-template-columns: 1fr; gap: .75rem; }
+    .hero_section { background-color: #101c2955; background-blend-mode: multiply; }
+}
+
+.vehicle-page > a {
+    display: inline-block;
+    margin-bottom: 1.5rem;
+    color: inherit;
+}
+
+.vehicle-detail {
+    overflow-wrap: anywhere;
+}
+
+.vehicle-detail header p {
+    color: var(--accent);
+    font-size: 0.9rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+}
+
+.vehicle-detail h1 {
+    margin: 0.5rem 0 1.5rem;
+    font-size: clamp(2.25rem, 6vw, 4rem);
+    line-height: 1.1;
+    letter-spacing: -0.04em;
+}
+
+.vehicle-detail figure {
+    background: white;
+}
+
+.vehicle-detail img {
+    display: block;
+    width: 100%;
+    height: clamp(12rem, 42vw, 25rem);
+    object-fit: contain;
+}
+
+.vehicle-description {
+    padding: clamp(1rem, 4vw, 2rem);
+    white-space: pre-line;
+    font-size: 1.0625rem;
+    line-height: 1.75;
+}
+
+.vehicle-detail section {
+    margin-top: 1.5rem;
+    font-size: 1.0625rem;
+    line-height: 1.75;
+}
+
+.vehicle-detail h2 {
+    margin-bottom: 0.5rem;
+    line-height: 1.3;
+}
+
+.vehicle-rate {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 1rem;
+    margin-top: 1.5rem;
+}
+
+.vehicle-rate strong {
+    font-size: 1.5rem;
+}
+
+.vehicle-rate .booking-form button {
+    min-height: 3rem;
+    padding: 0;
+    min-width: 10rem;
+}
+
+@media (max-width: 32rem) {
+    .vehicle-rate .booking-form,
+    .vehicle-rate .booking-form button {
+        width: 100%;
+    }
+}

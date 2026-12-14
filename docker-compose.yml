@@ -2,9 +2,11 @@ services:
   webservice:
     build: .
     ports:
-      - "8080:80"
+      - "127.0.0.1:${APP_PORT:-8080}:80"
     volumes:
-      - .:/var/www/html
+      - ./public:/var/www/html:ro
+      - ./app:/var/www/app:ro
+      - ./config:/var/www/config:ro
     environment:
       DB_HOST: mysql
       DB_PORT: 3306
@@ -32,7 +34,6 @@ services:
       - mysql_data:/var/lib/mysql
       - ./database/setup.sql:/docker-entrypoint-initdb.d/01-setup.sql:ro
       - ./database/app-permissions.sh:/docker-entrypoint-initdb.d/02-app-permissions.sh:ro
-      - ./database/migrations:/migrations:ro
 
 volumes:
   mysql_data:
