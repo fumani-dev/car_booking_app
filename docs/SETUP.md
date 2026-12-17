@@ -1,5 +1,9 @@
 # Optional shared hosting
 
+Before deploying a version that collects return dates, apply [the return tracking SQL](../database/003-return-tracking.sql) to the existing database once. It gives older bookings a return date one day after they were created.
+
+To allow duplicate customer display names on an existing database, apply [the customer identity SQL](../database/004-customer-identity.sql) once. This changes the unique account identifier to email. Resolve any duplicate email addresses first so the unique email index can be added.
+
 ## Deploy on HostAfrica shared hosting
 
 Upload the **contents** of `public/` to the domain's `public_html/`. Place `app/` and `config/` alongside `public_html/` in the same domain directory. PHP must be able to read both directories. Before a public deployment, remove the demo `INSERT IGNORE INTO users` statement from the SQL you import and delete any existing demo accounts. For a fresh database, select it in phpMyAdmin and import [database/setup.sql](../database/setup.sql). Keep the SQL file, deployment ZIP, and local `.env` outside the web root.

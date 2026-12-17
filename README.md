@@ -29,6 +29,10 @@ docker compose down
 
 The `mysql_data` volume preserves data between runs. MySQL runs `database/setup.sql` and `database/app-permissions.sh` only when initializing an empty volume. Editing the seed file does not update an existing database.
 
+Use `sh scripts/import-sql.sh` to import `database/setup.sql` into the running Compose database, or pass a SQL file path to import another file. For an existing database, apply [the return tracking update](database/003-return-tracking.sql) once before deploying this version with `sh scripts/import-sql.sh database/003-return-tracking.sql`. Existing bookings receive a default return date one day after their booking timestamp. The return tracking update is a one-time migration.
+
+For an existing database, apply [the customer identity update](database/004-customer-identity.sql) once to allow customers to share a display name while keeping email unique. When upgrading from the older schema, run migrations `003` then `004`, once each.
+
 ## Try the booking flow
 
 The local demo includes two accounts. Remove these accounts before making the site public.
@@ -48,11 +52,14 @@ The local demo includes two accounts. Remove these accounts before making the si
 - `app/views/` contains the matching HTML templates. The customer and admin pages share `bookings.php`. Shared elements live in `partials/`.
 - `app/bootstrap.php` starts sessions and provides the database and admin helpers.
 - `app/booking.php` handles requests submitted from the vehicle page.
+- `public/admin/dashboard.php` shows booking status counts and pending booking actions.
+- `public/admin/analytics.php` summarizes booking statuses, recent activity and demand by car.
+- `public/admin/returns.php` lists approved rentals awaiting return and the completed return log.
 - `database/setup.sql` creates the demo fleet. Connection settings are loaded by `config/database.php`.
 
 To change the fleet filters, start with [public/index.php](public/index.php) and [its template](app/views/index.php).
 
-See the guides for [login](docs/LOGIN_MODE_EXPLANATION.md), [fleet loops](docs/LOOP_GUIDE.md) and [optional shared hosting](docs/SETUP.md).
+See the [project file guide](docs/PROJECT_FILES.md) for a file-by-file explanation and request flow. Optional shared hosting instructions are in [docs/SETUP.md](docs/SETUP.md).
 
 ## Checks
 

@@ -11,8 +11,8 @@ CREATE TABLE IF NOT EXISTS cars (
 
 CREATE TABLE IF NOT EXISTS users (
     id INT AUTO_INCREMENT PRIMARY KEY,
-    username VARCHAR(100) NOT NULL UNIQUE,
-    email VARCHAR(100) NOT NULL,
+    username VARCHAR(100) NOT NULL,
+    email VARCHAR(100) NOT NULL UNIQUE,
     password VARCHAR(255) NOT NULL,
     role VARCHAR(20) NOT NULL DEFAULT 'client'
 ) ENGINE=InnoDB;
@@ -27,7 +27,9 @@ CREATE TABLE IF NOT EXISTS bookings (
     car_id INT NOT NULL,
     user_id INT NULL,
     customer_name VARCHAR(100) NOT NULL,
-    status VARCHAR(20) NOT NULL DEFAULT 'pending',
+    return_date DATE NOT NULL,
+    returned_at DATETIME NULL,
+    status VARCHAR(30) NOT NULL DEFAULT 'pending',
     booked_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
     FOREIGN KEY (car_id) REFERENCES cars(id),
     FOREIGN KEY (user_id) REFERENCES users(id)

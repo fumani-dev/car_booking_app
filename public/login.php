@@ -22,8 +22,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         if ($username === '' || strlen($username) > 100 || !filter_var($email, FILTER_VALIDATE_EMAIL) || strlen($email) > 100 || strlen($password) < 8) {
             $error = 'Enter a name, a valid email address, and a password with at least 8 characters.';
         } else {
-            $check = $mysqli->prepare('SELECT id FROM users WHERE email = ? OR username = ? LIMIT 1');
-            $check->bind_param('ss', $email, $username);
+            $check = $mysqli->prepare('SELECT id FROM users WHERE email = ? LIMIT 1');
+            $check->bind_param('s', $email);
             $check->execute();
             $exists = $check->get_result()->fetch_assoc();
             $check->close();

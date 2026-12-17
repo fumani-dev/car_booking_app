@@ -14,7 +14,9 @@
                 <a href="/status.php">My bookings</a>
                 <?php if (($_SESSION['role'] ?? '') === 'admin'): ?>
                     <a href="/admin/dashboard.php">Dashboard</a>
+                    <a href="/admin/analytics.php">Analytics</a>
                     <a href="/admin/summary.php">Booking records</a>
+                    <a href="/admin/returns.php">Returns</a>
                 <?php endif; ?>
                 <a class="site-navigation-signout" href="/signout.php">Sign out</a>
             <?php else: ?>

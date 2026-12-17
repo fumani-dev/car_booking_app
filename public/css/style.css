@@ -307,6 +307,17 @@ footer {
     min-width: 10rem;
 }
 
+.booking-form label { font-weight: 700; }
+.booking-form input[type="date"] {
+    min-height: 2.75rem;
+    padding: .5rem .75rem;
+    border: 0;
+    border-radius: .45rem;
+    background: #ecf0f3;
+    color: var(--ink);
+    font: inherit;
+}
+
 @media (max-width: 32rem) {
     .vehicle-rate .booking-form,
     .vehicle-rate .booking-form button {

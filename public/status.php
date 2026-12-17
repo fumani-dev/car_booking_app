@@ -13,13 +13,14 @@ $username = (string) ($_SESSION['username'] ?? 'User');
 $title = 'My Bookings';
 
 $query = $mysqli->prepare(
-    "SELECT bookings.id, bookings.status, bookings.booked_at, cars.name AS car_name
+    "SELECT bookings.id, bookings.status, bookings.booked_at, bookings.return_date,
+            bookings.returned_at, cars.name AS car_name
      FROM bookings
      JOIN cars ON bookings.car_id = cars.id
-     WHERE bookings.user_id = ? OR bookings.customer_name = ?
+     WHERE bookings.user_id = ?
      ORDER BY bookings.booked_at DESC"
 );
-$query->bind_param('is', $userId, $username);
+$query->bind_param('i', $userId);
 $query->execute();
 $bookings = $query->get_result()->fetch_all(MYSQLI_ASSOC);
 
